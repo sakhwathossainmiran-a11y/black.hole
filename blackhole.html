@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What Is a Black Hole?</title>
+<meta name="claude:search" content="A scroll-driven editorial story about black holes with a live ray-traced simulation. Readers scroll through collapse, anatomy, lensing and time dilation, then orbit the black hole in a sandbox.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+@property --s{syntax:'<length>';inherits:false;initial-value:14px}
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--v:#07080C;--p:#EDE7DB;--c:#0E4B9A;--s2:#1E75C4;--g:#E39B35;--d:#CFE6FF}
+*{box-sizing:inherit;margin:0}
+body{background:var(--v);color:var(--p);font:300 15px/1.65 Inter,sans-serif;overflow-x:hidden}
+canvas,#grid,#dots{position:fixed;inset:0;width:100%;height:100%}
+#gl{z-index:0}#dots,#grid{pointer-events:none;z-index:3}
+#grid{mix-blend-mode:difference;opacity:.16;background:linear-gradient(90deg,transparent calc(8% - 1px),#fff 8%,transparent 0,transparent calc(92% - 1px),#fff 92%,transparent 0),repeating-linear-gradient(#fff 0 1px,transparent 1px 12px) left var(--y,0)/8px 100% repeat-y}
+main{position:relative;z-index:1}
+section{min-height:100vh;padding:14vh 10%;display:flex;flex-direction:column;justify-content:center;position:relative}
+h1,h2{font:400 clamp(48px,9vw,128px)/.92 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;max-width:9em;margin-bottom:28px}
+p{max-width:34em}em{font-style:italic}
+.m{font:12px/1.6 'IBM Plex Mono',monospace}
+.r{--s:.5px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 var(--s),#0000 0 14px);mask:repeating-linear-gradient(90deg,#000 0 var(--s),#0000 0 14px);transform:translateX(24px) skewX(-8deg);filter:blur(5px);transition:--s .9s,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.r.in{--s:14px;transform:none;filter:none}
+.bone{background:var(--p);color:var(--v)}.blue{background:var(--c)}
+svg{display:block;width:min(100%,520px);height:auto;margin-top:36px;fill:none;stroke:currentColor;stroke-width:1}
+svg text{fill:currentColor;stroke:none;font:11px 'IBM Plex Mono',monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:12px 'IBM Plex Mono',monospace;color:inherit;background:none;border:1px solid;border-radius:99px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--p);color:var(--c)}
+#space{height:320vh;padding:0;display:block}
+#plate{position:sticky;top:0;height:100vh;padding:10vh 10%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform-origin:50% 62%}
+#plate svg{border:1px solid;padding:12px;width:min(100%,400px)}
+#after{position:absolute;bottom:8vh;padding:0 10%;text-shadow:0 0 12px #000}
+#time{background:linear-gradient(105deg,#1E75C4ee 0 35%,#07080Ccc 70%)}
+.clocks{display:flex;gap:36px;flex-wrap:wrap;margin-top:32px;border-top:1px solid #ede7db55;padding-top:18px}
+.clocks b{display:block;font:400 34px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+header{position:fixed;z-index:5;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;mix-blend-mode:difference;color:#fff}
+#rail{position:fixed;z-index:5;right:10px;top:30%;height:40%;width:1px;background:#fff6;mix-blend-mode:difference}
+#rail i{position:absolute;right:-3px;width:7px;height:1px;background:#fff}#rail span{position:absolute;right:8px;white-space:nowrap;color:#fff}
+#panel{display:none;position:fixed;z-index:6;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:380px;padding:16px;background:#07080Cd9;border:1px solid #ede7db44}
+#panel label{display:flex;gap:12px;justify-content:space-between;margin-bottom:10px}input{accent-color:var(--g);flex:1}
+.sand main,.sand #dots,.sand #rail{visibility:hidden}.sand #panel{display:block}.sand #gl{touch-action:none;cursor:grab}
+@media(prefers-reduced-motion:reduce){.r{transition:none;--s:14px;transform:none;filter:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div id="grid"></div><canvas id="dots"></canvas>
+<header><svg viewBox="0 0 40 20" style="width:40px;margin:0" aria-label="Logo"><circle cx="20" cy="10" r="6"/><ellipse cx="20" cy="10" rx="18" ry="3"/></svg><button class="sb">Sandbox</button></header>
+<div id="rail" class="m"><i></i><span></span></div>
+<main>
+<section data-cam="15,6,0,-.45"><h1 class="r">What Is <em>a</em> Black Hole?</h1><p>A place where gravity has closed every road out, including the one light takes.</p><p class="m" style="margin-top:8vh">Scroll to fall inward</p></section>
+
+<section class="bone" data-dots="#EDE7DB" data-cam="15,6,.6,0"><h2 class="r">Born from <em>Dying</em> Stars</h2><p>A massive star holds itself up with the heat of fusion. When the fuel in its core runs out, the core falls. If enough mass is squeezed inside one critical radius, no known force can stop the collapse.</p>
+<svg viewBox="0 0 400 300"><path d="M200 0V300M50 150H350" opacity=".25"/><circle cx="200" cy="150" r="54" stroke-dasharray="4 4"/><circle id="star" cx="200" cy="150" r="135"/><circle id="core" cx="200" cy="150" r="100" fill="#E39B35" fill-opacity=".35"/><text x="258" y="108">Schwarzschild radius</text></svg></section>
+
+<section class="blue" data-dots="#0E4B9A" data-cam="14,75,1.4,0"><h2 class="r">The <em>Blueprint</em> of Nothingness</h2>
+<svg viewBox="0 0 400 400"><g id="a4"><path d="M200 20V170M200 230V380M188 40L200 15L212 40M188 360L200 385L212 360"/></g><circle id="a3" cx="200" cy="200" r="150"/><circle id="a2" cx="200" cy="200" r="75" stroke-dasharray="3 5"/><circle id="a1" cx="200" cy="200" r="50" fill="#07080C"/><circle id="a0" cx="200" cy="200" r="3" fill="#CFE6FF"/><text x="210" y="30">jet</text><text x="255" y="196">1.5</text><text x="356" y="196">3 rs</text></svg>
+<div class="chips"><button data-k="0">Singularity</button><button data-k="1">Event horizon</button><button data-k="2">Photon sphere</button><button data-k="3">ISCO</button><button data-k="4">Jets</button></div><p id="note" aria-live="polite"></p></section>
+
+<section id="space" data-cam="13,9,2.4,0"><div id="plate" class="bone" data-dots="#EDE7DB"><h2 class="r">Bending <em>Light</em> Itself</h2><p>Light follows curved spacetime. The far side of the disk, which should be hidden, rises into view above and below the shadow.</p>
+<svg viewBox="0 0 400 240"><ellipse cx="200" cy="130" rx="170" ry="30"/><circle cx="200" cy="120" r="38" fill="#07080C"/><path d="M90 130C100 20 300 20 310 130M130 135C150 200 250 200 270 135"/><path d="M10 60Q200 20 390 100" stroke-dasharray="3 4"/></svg></div>
+<div style="height:220vh"></div><div id="after"><p>Live now: the arc over the top is the back of the disk. The bright right side is gas rushing toward you.</p></div></section>
+
+<section id="time" data-cam="7,4,3.6,.35"><h2 class="r">Where <em>Time</em> Slows Down</h2><p>Near the horizon, a falling clock runs slow compared with one far away. A distant watcher sees the traveller redden, dim and seem to freeze. The traveller notices nothing odd about their own watch.</p><p style="margin-top:14px">Gravity also pulls harder on their feet than on their head, stretching them long and thin. Physicists call it spaghettification.</p>
+<div class="clocks m"><div>Distant observer<b id="t1">0.0 s</b></div><div>Infalling traveller<b id="t2">0.0 s</b></div><div>Rate at <span id="rr"></span><b id="rt"></b></div></div></section>
+
+<section data-cam="11,14,5,0" style="justify-content:flex-end;text-shadow:0 0 12px #000"><h2 class="r">Beyond <em>the</em> Horizon</h2><p>Theory says black holes leak a faint warmth, Hawking radiation, and slowly evaporate. Whether the information that fell in survives that process is still an open question.</p><p style="margin-top:24px"><button class="sb">Enter free orbit</button></p></section>
+</main>
+<div id="panel" class="m"><label>Mass <input id="mass" type="range" min=".6" max="1.8" step=".05" value="1"><span id="mv"></span></label><label>Spin <input id="spin" type="range" min="0" max="1" step=".05" value="0"><span id="sv">0.00</span></label><p style="margin-bottom:10px">Drag to orbit. Pinch or scroll to zoom. Spin is an approximation of Kerr frame dragging.</p><button class="sb">Back to the story</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lenis=window.Lenis&&!calm?new Lenis({lerp:.09}):null;
+const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.2});$$('.r').forEach(e=>io.observe(e));
+const notes=['Singularity: where general relativity predicts infinite density, and stops being trustworthy.','Event horizon, rs = 2GM/c². Cross it and every future path leads inward.','Photon sphere, 1.5 rs. Light can circle here, but the orbit is unstable.','Innermost stable circular orbit, 3 rs (without spin). Inside it, gas plunges.','Relativistic jets: beams launched from near some black holes, powered by spin and magnetic fields.'];
+function pick(k){$('#note').textContent=notes[k];$$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));for(let i=0;i<5;i++)$('#a'+i).style.strokeWidth=i==k?4:1}
+$$('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));pick(1);
+
+const U={res:{value:new THREE.Vector2()},t:{value:0},cam:{value:new THREE.Vector3()},off:{value:0},spin:{value:0},steps:{value:innerWidth<700?130:220}};
+let R,scene,view,q=innerWidth<700?.7:1;
+try{R=new THREE.WebGLRenderer({canvas:$('#gl')});scene=new THREE.Scene();view=new THREE.Camera();
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position,1.);}',fragmentShader:`
+precision highp float;uniform vec2 res;uniform vec3 cam;uniform float t,off,spin,steps;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .57*n(p)+.29*n(p*2.1)+.14*n(p*4.3);}
+float gas(float r,float a,float T){a-=T*sqrt(.5/(r*r*r))*3.;return fbm(vec3(cos(a)*2.5,sin(a)*2.5,r*1.8));}
+void main(){
+vec2 uv=(gl_FragCoord.xy*2.-res)/min(res.x,res.y);uv.x+=off*step(res.y,res.x);
+vec3 f=normalize(-cam),s=normalize(cross(f,vec3(0,1,0))),u=cross(s,f);
+vec3 p=cam,v=normalize(f*1.8+s*uv.x+u*uv.y),L=cross(p,v);float h2=dot(L,L),T=mod(t,80.),w=T/80.,minr=99.,al=0.;vec3 col=vec3(0);bool in_=false;
+for(int i=0;i<220;i++){if(float(i)>=steps)break;float r=length(p);minr=min(minr,r);
+if(r<1.){in_=true;break;}if(r>40.&&dot(p,v)>0.)break;
+float dt=clamp(.08*r,.04,2.);if(r<16.)dt=min(dt,max(abs(p.y)*.5,.09));
+v+=(-1.5*h2*p/pow(r,5.)+spin*.8*cross(vec3(0,1,0),v)/(r*r*r))*dt;p+=v*dt;
+float q=length(p.xz),th=.05+.018*q;
+if(q>3.&&q<12.&&abs(p.y)<th*2.){float a=atan(p.z,p.x);
+float d=mix(gas(q,a,T),gas(q,a,mod(t+40.,80.)),abs(w*2.-1.));
+d=smoothstep(.25,.8,d)*exp(-p.y*p.y/(th*th))*smoothstep(3.,3.4,q)*smoothstep(12.,7.,q);
+float b=sqrt(.5/(q-1.));vec3 vel=b*vec3(-p.z,0,p.x)/q;
+float g=sqrt(1.-1./q)*sqrt(1.-b*b)/(1.+dot(vel,normalize(v)));
+vec3 c=mix(vec3(.55,.08,.02),vec3(.89,.6,.21),smoothstep(.5,.85,g));c=mix(c,vec3(1,.94,.82),smoothstep(.85,1.1,g));c=mix(c,vec3(.81,.9,1),smoothstep(1.1,1.4,g));
+float k=min(d*dt*5.,1.);col+=(1.-al)*k*c*pow(g,3.)*pow(3./q,1.6)*4.;al+=(1.-al)*k*.8;if(al>.97)break;}}
+if(!in_){vec3 d=normalize(v),c=floor(d*220.);float st=step(.9965,h(c))*h(c+7.)*smoothstep(.5,.1,length(fract(d*220.)-.5)+.0);
+col+=(1.-al)*(vec3(st*1.6)+vec3(.012,.016,.03)*fbm(d*4.));
+col+=(1.-al)*vec3(1,.82,.5)*(exp(-28.*abs(minr-1.52))*.8+exp(-3.*abs(minr-1.5))*.06);}
+col=1.-exp(-col*1.15);col=pow(col,vec3(.9));
+col+=(h(vec3(gl_FragCoord.xy,mod(t*24.,97.)))-.5)*.035;gl_FragColor=vec4(col,1);}`})))}
+catch(e){$('#gl').style.background='radial-gradient(circle,#07080C 12%,#E39B35 13%,#07080C 40%)'}
+
+const dc=$('#dots'),x=dc.getContext('2d');
+function size(){if(R){R.setPixelRatio(Math.min(devicePixelRatio,1.5)*q*.8);R.setSize(innerWidth,innerHeight,false);R.getDrawingBufferSize(U.res.value)}dc.width=innerWidth;dc.height=innerHeight}size();onresize=size;
+
+const secs=$$('[data-cam]');let cur=[15,6,0,-.45],sand=false,o={a:0,e:.15,r:14},last=performance.now(),t1=0,t2=0,acc=0,fr=0,drag,pinch;
+$$('.sb').forEach(b=>b.onclick=()=>{sand=!sand;B.classList.toggle('sand',sand);if(sand){o={a:cur[2],e:cur[1]*Math.PI/180,r:cur[0]}}$('header .sb').textContent=sand?'Close':'Sandbox';lenis&&(sand?lenis.stop():lenis.start());document.documentElement.style.overflow=sand?'hidden':''});
+const c=$('#gl'),pts=new Map,zoom=k=>o.r=Math.max(5,Math.min(28,o.r*k));
+c.onpointerdown=e=>{pts.set(e.pointerId,e);c.setPointerCapture(e.pointerId)};
+c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0};
+c.onpointermove=e=>{const a=pts.get(e.pointerId);if(!sand||!a)return;pts.set(e.pointerId,e);if(pts.size>1){const[m,n]=[...pts.values()],d=Math.hypot(m.clientX-n.clientX,m.clientY-n.clientY);pinch&&zoom(pinch/d);pinch=d}else{o.a+=(e.clientX-a.clientX)*.006;o.e=Math.max(-1.4,Math.min(1.4,o.e+(e.clientY-a.clientY)*.006))}};
+c.onwheel=e=>{if(sand){e.preventDefault();zoom(1+e.deltaY*.001)}};
+
+function frame(now){requestAnimationFrame(frame);lenis&&lenis.raf(now);const dt=Math.min((now-last)/1000,.1);last=now;
+const H=innerHeight,y=scrollY,prog=y/Math.max(1,document.documentElement.scrollHeight-H);
+let i=0;while(i<secs.length-1&&secs[i+1].offsetTop<=y)i++;
+const A=secs[i],Z=secs[i+1]||A,k=Z==A?0:(y-A.offsetTop)/(Z.offsetTop-A.offsetTop),e=k*k*(3-2*k),a=A.dataset.cam.split(','),z=Z.dataset.cam.split(',');
+cur=a.map((v,j)=>+v+(z[j]-v)*e);
+const m=+$('#mass').value;U.spin.value=+$('#spin').value;$('#mv').textContent=(m*10).toFixed(0)+' M☉';$('#sv').textContent=U.spin.value.toFixed(2);
+const az=sand?o.a:cur[2],el=sand?o.e:cur[1]*Math.PI/180,rad=(sand?o.r:cur[0])*(innerHeight>innerWidth?1.35:1)/m;
+U.cam.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(rad);U.off.value=sand?0:cur[3];
+if(!calm)U.t.value+=dt;
+const rs=12-11*Math.min(1,prog),rate=1-1/Math.max(rs,1);t1+=dt;t2+=dt*rate;
+$('#t1').textContent=t1.toFixed(1)+' s';$('#t2').textContent=t2.toFixed(1)+' s';$('#rr').textContent=rs.toFixed(1)+' rs';$('#rt').textContent=rate.toFixed(2)+'×';
+$('#rail span').textContent=rs.toFixed(1)+' rs';$('#rail i').style.top=$('#rail span').style.top=prog*100+'%';
+$('#grid').style.setProperty('--y',-y*.2+'px');
+const sp=Math.max(0,Math.min(1,(y-$('#space').offsetTop)/(H*1.8))),P=$('#plate'),zp=Math.max(0,(sp-.15)/.85);
+P.style.transform=calm?'':`scale(${1+zp*zp*7})`;P.style.filter=zp&&!calm?`blur(${Math.sin(zp*3.14)*6}px)`:'';P.style.opacity=1-Math.max(0,(zp-.55)/.4);
+const sr=Math.max(0,Math.min(1,1-$('#star').ownerSVGElement.getBoundingClientRect().top/H));$('#star').setAttribute('r',135-sr*105);$('#core').setAttribute('r',100-sr*76);
+x.clearRect(0,0,dc.width,H);
+$$('[data-dots]').forEach(s=>{const top=s.getBoundingClientRect().top;if(top<=0||top>H+200)return;x.fillStyle=s.dataset.dots;for(let py=top;py>top-200;py-=12){const r=8.6*(1-(top-py)/200);for(let px=(py-top)%24?6:0;px<dc.width+12;px+=12){x.beginPath();x.arc(px,py,r,0,7);x.fill()}}});
+const covered=!sand&&$$('.bone:not(#plate),.blue').some(s=>{const b=s.getBoundingClientRect();return b.top<=0&&b.bottom>=H});
+if(R&&!covered){R.render(scene,view);acc+=dt;if(++fr==45){const avg=acc/fr;if(avg>.024&&q>.45){q-=.15;size()}else if(avg<.017&&q<1){q+=.1;size()}acc=fr=0}}}
+requestAnimationFrame(frame);
+</script></body></html>
